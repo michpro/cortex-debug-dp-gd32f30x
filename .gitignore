@@ -1,0 +1,7 @@
+out
+node_modules
+.vscode-test/
+.megamemory/
+*.vsix
+RELEASE_TASKS.md
+docs/

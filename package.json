@@ -1,0 +1,53 @@
+{
+	"publisher": "michpro",
+	"name": "cortex-debug-dp-gd32f30x",
+	"displayName": "GD32F30x SVD Support Pack (Cortex-Debug / MCU-Debug)",
+	"description": "SVD definitions for GigaDevice GD32F30x devices for Cortex-Debug and MCU-Debug",
+	"version": "1.1.0",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/michpro/cortex-debug-dp-gd32f30x.git"
+	},
+	"bugs": {
+		"url": "https://github.com/michpro/cortex-debug-dp-gd32f30x/issues"
+	},
+	"homepage": "https://github.com/michpro/cortex-debug-dp-gd32f30x#readme",
+	"engines": {
+		"vscode": "^1.34.0"
+	},
+	"categories": [
+		"Debuggers"
+	],
+	"keywords": [
+		"Cortex-Debug",
+		"Cortex-Debug Device Support Pack",
+		"cortex-m",
+		"gdb",
+		"debug",
+		"embedded"
+	],
+	"activationEvents": [
+		"onDebugResolve:cortex-debug",
+		"onDebugResolve:mcu-debug"
+	],
+	"main": "./out/extension.js",
+	"contributes": {},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"lint": "eslint src",
+		"test": "npm run compile && node scripts/check-svd.js && node scripts/smoke-test.js",
+		"package": "vsce package --no-dependencies"
+	},
+	"devDependencies": {
+		"@types/node": "^20.19.43",
+		"@types/vscode": "1.34.0",
+		"@vscode/vsce": "^4.1.1",
+		"eslint": "^10.17.0",
+		"fast-xml-parser": "^5.12.2",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.79.0"
+	}
+}
